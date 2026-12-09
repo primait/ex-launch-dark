@@ -33,9 +33,7 @@ defmodule ExLaunchDark.LDAdapter do
     Logger.debug("Fetching flag: #{key} with LDContext: #{inspect(ld_context)}")
 
     :ldclient.variation_detail(key, ld_context, default_value, project_id)
-    |> tap(
-      &Logger.log(evaluation_log_level(), "RAW flag response: #{inspect(&1)}", response: &1)
-    )
+    |> tap(&Logger.log(evaluation_log_level(), "RAW flag response: #{inspect(&1)}", response: &1))
     |> parse_flag_response(default_value)
   end
 
