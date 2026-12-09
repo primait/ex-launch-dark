@@ -32,6 +32,8 @@ config :ex_launch_dark, :base_uri, "https://app.launchdarkly.com"
 # For each project, add its own SDK key
 config :ex_launch_dark, :project_key_1, "sdk-xxxxx-yyyyy-zzzzzzz-11111"
 config :ex_launch_dark, :project_key_n, "sdk-xxxxx-yyyyy-zzzzzzz-22222"
+# Optional: log level for successful flag evaluation logs (default :info)
+config :ex_launch_dark, :evaluation_log_level, :debug
 ```
 
 ## Usage
