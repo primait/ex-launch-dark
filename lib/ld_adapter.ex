@@ -33,7 +33,7 @@ defmodule ExLaunchDark.LDAdapter do
     Logger.debug("Fetching flag: #{key} with LDContext: #{inspect(ld_context)}")
 
     :ldclient.variation_detail(key, ld_context, default_value, project_id)
-    |> tap(&Logger.info("RAW flag response: #{inspect(&1)}", response: &1))
+    |> tap(&Logger.log(evaluation_log_level(), "RAW flag response: #{inspect(&1)}", response: &1))
     |> parse_flag_response(default_value)
   end
 
@@ -43,7 +43,8 @@ defmodule ExLaunchDark.LDAdapter do
   end
 
   defp parse_flag_response(response = {variation_idx, value, {reason, _, _}}, _default_value) do
-    Logger.info(
+    Logger.log(
+      evaluation_log_level(),
       "Flag response ok - variation: #{variation_idx}, value: #{inspect(value)}, reason: #{inspect(reason)}",
       reponse: response
     )
@@ -53,7 +54,8 @@ defmodule ExLaunchDark.LDAdapter do
 
   defp parse_flag_response(response = {variation_idx, value, reason}, _default_value)
        when is_atom(reason) do
-    Logger.info(
+    Logger.log(
+      evaluation_log_level(),
       "Flag response ok - variation: #{variation_idx}, value: #{inspect(value)}, reason: #{inspect(reason)}",
       response: response
     )
@@ -69,6 +71,9 @@ defmodule ExLaunchDark.LDAdapter do
 
     {:null, default_value, reason}
   end
+
+  defp evaluation_log_level,
+    do: Application.get_env(:ex_launch_dark, :evaluation_log_level, :info)
 
   @doc """
   Tracks a custom event for a given context.
